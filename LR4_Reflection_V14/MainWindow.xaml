@@ -1,0 +1,66 @@
+﻿<Window x:Class="LR4_Reflection_V14.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ЛР 4 — Формирование изображения поверхности"
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F3F3">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Формирование изображения трёхмерной поверхности"
+                       FontSize="19" FontWeight="SemiBold"
+                       Margin="0,0,0,12"/>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Модель отражения:"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0"/>
+
+                <ComboBox x:Name="ModelCombo"
+                          Width="220"
+                          SelectionChanged="ModelCombo_SelectionChanged">
+                    <ComboBoxItem Content="Ламберта"/>
+                    <ComboBoxItem Content="Фонга-Блинна"/>
+                    <ComboBoxItem Content="Торренса-Сперроу"/>
+                </ComboBox>
+
+                <Button Content="Экспортировать модель"
+                        Width="190" Height="28"
+                        Margin="20,0,0,0"
+                        Click="ExportButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Background="#171D2A"
+                BorderBrush="#AAAAAA"
+                BorderThickness="1"
+                Padding="5">
+
+            <Viewbox Stretch="Uniform">
+                <Canvas x:Name="RenderCanvas"
+                        Width="800" Height="520"
+                        Background="#171D2A">
+
+                    <Image x:Name="ResultImage"
+                           Width="800" Height="520"
+                           Stretch="Fill"/>
+
+                </Canvas>
+            </Viewbox>
+        </Border>
+
+        <TextBlock x:Name="StatusText"
+                   Grid.Row="2"
+                   Text="Вариант 14 | C# | Canvas"
+                   Margin="0,12,0,0"
+                   Foreground="#555555"/>
+    </Grid>
+</Window>
